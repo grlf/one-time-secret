@@ -8,7 +8,6 @@ require 'recipe/laravel.php';
 set('default_timeout', null);
 set('repository', 'git@github.com:grlf/one-time-secret.git');
 
-
 // SSH goes to the droplet's IP, so it doesn't depend on where DNS points.
 // `dep provision` creates deploy_path as the deployer user, so it has to be
 // somewhere that user can write without sudo.
@@ -18,7 +17,6 @@ host('production')
     ->set('branch', 'master')
     ->set('deploy_path', '~/secret.greenleafmedia.com')
     ->set('remote_user', 'deployer');
-
 
 // `@vite` reads public/build/manifest.json at runtime; Laravel never generates
 // it for you. Cloud/Forge run `npm run build` as part of their pipelines, but
